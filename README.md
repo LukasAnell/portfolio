@@ -1,3 +1,3 @@
 # portfolio
 
-This is a repository for the front page of my personal website.
+This is a repository for my portfolio.
