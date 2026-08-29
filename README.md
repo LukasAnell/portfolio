@@ -2,13 +2,15 @@
 
 This is a repository for my personal portfolio website.
 
+🔗 [lukasanell.org](https://lukasanell.org)
+
 ## About
 
 This is the personal portfolio site of Lukas Anell, a Data Science student at Purdue University. The site showcases:
 
 - **Home**: Introduction and overview of skills and featured projects
-- **Projects**: Detailed information about various projects including CameraDynamics, M3 Challenge, and Advent of Code solutions
-- **Articles**: A collection of articles and blog posts
+- **Projects**: Detailed information about various projects, including mini-database, SnapTranslate, social-network, and a from-scratch HTTP server, among others
+- **About**: A bit more about me and my education
 - **Contact**: Ways to get in touch
 
 ## Technologies
