@@ -29,6 +29,14 @@ a {
     color: #66b2ff;
 }
 
+.site-footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid #333;
+    font-size: 0.85rem;
+    color: #888;
+}
+
 /* hide scrollbar */
 html {
     scrollbar-width: none;
