@@ -1,80 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="css/index.css" />
+        <title>Lukas Anell</title>
+        <meta
+            name="description"
+            content="Lukas Anell, a Data Science student at Purdue University. Projects, background, and contact info."
+        />
+        <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    </head>
 
-<head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="stylesheet" href="css/index.css">
-    <title>Lukas Anell</title>
-    <meta name="description" content="Lukas Anell, a Data Science student at Purdue University. Projects, background, and contact info.">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-</head>
+    <body>
+        <main class="homePage-content">
+            <nav class="navbar">
+                <ul class="right-navbar">
+                    <li>
+                        <a class="navElement active" href="index.html">Home</a>
+                    </li>
+                    <li>
+                        <a class="navElement" href="projects.html">Projects</a>
+                    </li>
+                    <li><a class="navElement" href="about.html">About</a></li>
+                    <li>
+                        <a class="navElement" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </nav>
 
-<body>
-<main class="homePage-content">
-    <nav class="navbar">
-        <ul class="right-navbar">
-            <li><a class="navElement active" href="index.html">Home</a></li>
-            <li><a class="navElement" href="projects.html">Projects</a></li>
-            <li><a class="navElement" href="about.html">About</a></li>
-            <li><a class="navElement" href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
+            <section class="title-section">
+                <h1 class="name-title">Lukas Anell</h1>
+                <h2 class="occupation-subtitle">
+                    Data Science Student @ Purdue University
+                </h2>
+                <p class="introduction">
+                    I like figuring out how things work by building them myself.
+                    Some of my most recent projects have involved me writing a
+                    database engine, a web server, and a browser extension from
+                    scratch. I'm a Data Science student at Purdue, and I'm
+                    currently looking for internship opportunities.
+                </p>
+            </section>
 
-    <section class="title-section">
-        <h1 class="name-title">Lukas Anell</h1>
-        <h2 class="occupation-subtitle">Data Science Student @ Purdue University</h2>
-        <p class="introduction">
-            I like figuring out how things work by building them myself.
-            Some of my most recent projects have involved me writing a database engine, a web server, and a browser extension from scratch.
-            I'm a Data Science student at Purdue, and I'm currently looking for internship opportunities.
-        </p>
-    </section>
+            <section class="projects-section">
+                <h3 class="project-title">My Projects</h3>
+                <ul class="projects-list">
+                    <li>
+                        <b>mini-database:</b>
+                        A relational database engine built from scratch in Java,
+                        supporting typed columns, CSV persistence, SQL-like
+                        queries, dual HashMap/TreeMap indexing, and transactions
+                        with commit/rollback.
+                    </li>
+                    <li>
+                        <b>SnapTranslate:</b>
+                        A Chrome/Edge browser extension implementing a full
+                        capture &rarr; OCR &rarr; translate pipeline, using
+                        Tesseract.js and the DeepL API.
+                    </li>
+                    <li>
+                        <b>social-network:</b>
+                        A social network engine modeling users as a weighted
+                        graph, with Dijkstra's algorithm, BFS/DFS traversal,
+                        friend suggestions, and community detection.
+                    </li>
+                    <li>
+                        <b>java-http-server:</b>
+                        A multithreaded HTTP/1.1 web server built from raw
+                        sockets in Java, with manual HTTP message parsing and
+                        thread-pool-based concurrency.
+                    </li>
+                </ul>
+                <a class="projectsPage-link" href="projects.html"
+                    >See all projects &rarr;</a
+                >
+            </section>
 
-    <section class="projects-section">
-        <h3 class="project-title">My Projects</h3>
-        <ul class="projects-list">
-            <li>
-                <b>mini-database:</b>
-                A relational database engine built from scratch in Java, supporting typed columns, CSV persistence, SQL-like queries, dual HashMap/TreeMap indexing, and transactions with commit/rollback.
-            </li>
-            <li>
-                <b>SnapTranslate:</b>
-                A Chrome/Edge browser extension implementing a full capture &rarr; OCR &rarr; translate pipeline, using Tesseract.js and the DeepL API.
-            </li>
-            <li>
-                <b>social-network:</b>
-                A social network engine modeling users as a weighted graph, with Dijkstra's algorithm, BFS/DFS traversal, friend suggestions, and community detection.
-            </li>
-            <li>
-                <b>java-http-server:</b>
-                A multithreaded HTTP/1.1 web server built from raw sockets in Java, with manual HTTP message parsing and thread-pool-based concurrency.
-            </li>
-        </ul>
-        <a class="projectsPage-link" href="projects.html">See all projects &rarr;</a>
-    </section>
+            <section class="skills-section">
+                <h3 class="skills-title">My Skills</h3>
+                <ul class="skills-list">
+                    <li>
+                        <b>Languages:</b> Java, Python, Kotlin, C++, HTML/CSS,
+                        JavaScript/TypeScript
+                    </li>
+                    <li>
+                        <b>Software Engineering:</b> Data Structures &
+                        Algorithms, OOP, Git, Debugging, REST APIs (Flask),
+                        Socket Programming, Multithreading, Chrome Extension
+                        APIs, CI/CD (GitHub Actions)
+                    </li>
+                    <li>
+                        <b>Data Science:</b> Python (pandas, NumPy, PyTorch,
+                        OpenCV, Matplotlib, scikit-learn, seaborn), R, SQL,
+                        Jupyter
+                    </li>
+                    <li>
+                        <b>Systems & Infrastructure:</b> Linux administration,
+                        Docker/LXC, Proxmox, Ansible, Bash scripting, networking
+                        (VPN/Tailscale, reverse proxying), monitoring
+                        (Grafana/Prometheus), Cloudflare Tunnel
+                    </li>
+                </ul>
+            </section>
 
-    <section class="skills-section">
-        <h3 class="skills-title">My Skills</h3>
-        <ul class="skills-list">
-            <li><b>Languages:</b> Java, Python, Kotlin, C++, HTML/CSS, JavaScript/TypeScript</li>
-            <li><b>Software Engineering:</b> Data Structures & Algorithms, OOP, Git, Debugging, REST APIs (Flask), Socket Programming, Multithreading, Chrome Extension APIs, CI/CD (GitHub Actions)</li>
-            <li><b>Data Science:</b> Python (pandas, NumPy, PyTorch, OpenCV, Matplotlib, scikit-learn), R, SQL, Jupyter</li>
-            <li><b>Systems & Infrastructure:</b> Linux administration, Docker/LXC, Proxmox, Ansible, Bash scripting, networking (VPN/Tailscale, reverse proxying), monitoring (Grafana/Prometheus), Cloudflare Tunnel</li>
-        </ul>
-    </section>
+            <section class="contact-section">
+                <h3 class="contact-title">Contact</h3>
+                <a
+                    class="linkedin-button"
+                    href="https://www.linkedin.com/in/lukas-anell"
+                    >LinkedIn</a
+                >
+                <a class="github-button" href="https://github.com/LukasAnell"
+                    >GitHub</a
+                >
+                <a class="email-button" href="mailto:lukasmanell@gmail.com"
+                    >Email</a
+                >
+                <a class="resume-button" href="https://resume.lukasanell.org"
+                    >Resume</a
+                >
+            </section>
 
-    <section class="contact-section">
-        <h3 class="contact-title">Contact</h3>
-        <a class="linkedin-button" href="https://www.linkedin.com/in/lukas-anell">LinkedIn</a>
-        <a class="github-button" href="https://github.com/LukasAnell">GitHub</a>
-        <a class="email-button" href="mailto:lukasmanell@gmail.com">Email</a>
-        <a class="resume-button" href="https://resume.lukasanell.org">Resume</a>
-    </section>
-
-    <footer class="site-footer">
-        <p>Built and maintained on <a href="https://github.com/LukasAnell/portfolio">GitHub</a>.</p>
-    </footer>
-</main>
-</body>
+            <footer class="site-footer">
+                <p>
+                    Built and maintained on
+                    <a href="https://github.com/LukasAnell/portfolio">GitHub</a
+                    >.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>
