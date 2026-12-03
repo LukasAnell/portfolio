@@ -1,121 +1,235 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="css/index.css" />
+        <title>Projects | Lukas Anell</title>
+        <meta
+            name="description"
+            content="Software and data projects by Lukas Anell, including a database engine, an HTTP server, and a browser extension."
+        />
+        <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    </head>
 
-<head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="stylesheet" href="css/index.css">
-    <title>Projects | Lukas Anell</title>
-    <meta name="description" content="Software and data projects by Lukas Anell, including a database engine, an HTTP server, and a browser extension.">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-</head>
+    <body>
+        <main class="projectsPage-content">
+            <nav class="navbar">
+                <ul class="right-navbar">
+                    <li><a class="navElement" href="index.html">Home</a></li>
+                    <li>
+                        <a class="navElement active" href="projects.html"
+                            >Projects</a
+                        >
+                    </li>
+                    <li><a class="navElement" href="about.html">About</a></li>
+                    <li>
+                        <a class="navElement" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </nav>
 
-<body>
-<main class="projectsPage-content">
-    <nav class="navbar">
-        <ul class="right-navbar">
-            <li><a class="navElement" href="index.html">Home</a></li>
-            <li><a class="navElement active" href="projects.html">Projects</a></li>
-            <li><a class="navElement" href="about.html">About</a></li>
-            <li><a class="navElement" href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
+            <section class="mini-database-section">
+                <h2>mini-database</h2>
+                <a
+                    class="projectsPage-link"
+                    href="https://github.com/LukasAnell/mini-database"
+                    >GitHub</a
+                >
+                &nbsp;&middot;&nbsp;
+                <a class="projectsPage-link" href="projects/mini-database.html"
+                    >Full writeup</a
+                >
+                <p>
+                    A relational database engine built from scratch in Java.
+                    Supports typed columns (INTEGER/DOUBLE/STRING/BOOLEAN),
+                    CSV-based persistence, and a SQL-like query language
+                    (SELECT, INSERT, DELETE, UPDATE) with WHERE clauses
+                    supporting AND/OR/NOT. Implements two index types, a
+                    HashMap-based index for O(1) equality lookups and a
+                    TreeMap-based index for sorted, range-based queries. Also
+                    includes a snapshot-based transaction system supporting
+                    commit and rollback. Actively in development.
+                </p>
+            </section>
 
-    <section class="mini-database-section">
-        <h2>mini-database</h2>
-        <a class="projectsPage-link" href="https://github.com/LukasAnell/mini-database">GitHub</a>
-        &nbsp;&middot;&nbsp;
-        <a class="projectsPage-link" href="projects/mini-database.html">Full writeup</a>
-        <p>
-            A relational database engine built from scratch in Java.
-            Supports typed columns (INTEGER/DOUBLE/STRING/BOOLEAN), CSV-based persistence, and a SQL-like query language (SELECT, INSERT, DELETE, UPDATE) with WHERE clauses supporting AND/OR/NOT.
-            Implements two index types, a HashMap-based index for O(1) equality lookups and a TreeMap-based index for sorted, range-based queries.
-            Also includes a snapshot-based transaction system supporting commit and rollback.
-            Actively in development.
-        </p>
-    </section>
+            <section class="SnapTranslate-section">
+                <h2>SnapTranslate</h2>
+                <a
+                    class="projectsPage-link"
+                    href="https://github.com/LukasAnell/SnapTranslate"
+                    >GitHub</a
+                >
+                <p>
+                    A Chrome/Edge (Manifest V3) browser extension that lets you
+                    drag-select a rectangular region of any webpage, capture it
+                    as an image, run it through OCR (via Tesseract.js), and
+                    translate the extracted text through the DeepL API. Built
+                    around a multi-context extension architecture: a background
+                    service worker, content script, popup, and an offscreen
+                    document that hosts the OCR worker. Configurable per-user
+                    DeepL API key, target language, and selectable OCR language
+                    packs.
+                </p>
+            </section>
 
-    <section class="SnapTranslate-section">
-        <h2>SnapTranslate</h2>
-        <a class="projectsPage-link" href="https://github.com/LukasAnell/SnapTranslate">GitHub</a>
-        <p>
-            A Chrome/Edge (Manifest V3) browser extension that lets you drag-select a rectangular region of any webpage, capture it as an image, run it through OCR (via Tesseract.js), and translate the extracted text through the DeepL API.
-            Built around a multi-context extension architecture: a background service worker, content script, popup, and an offscreen document that hosts the OCR worker.
-            Configurable per-user DeepL API key, target language, and selectable OCR language packs.
-        </p>
-    </section>
+            <section class="social-network-section">
+                <h2>social-network</h2>
+                <a
+                    class="projectsPage-link"
+                    href="https://github.com/LukasAnell/social-network"
+                    >GitHub</a
+                >
+                <p>
+                    A social network engine modeling users and their connections
+                    as a weighted, undirected graph in Java. Supports graph
+                    persistence in a custom plaintext file format, BFS/DFS
+                    traversal, shortest weighted paths via Dijkstra's algorithm,
+                    mutual-friend-based friend suggestions, and community
+                    detection using connected components and label propagation.
+                </p>
+            </section>
 
-    <section class="social-network-section">
-        <h2>social-network</h2>
-        <a class="projectsPage-link" href="https://github.com/LukasAnell/social-network">GitHub</a>
-        <p>
-            A social network engine modeling users and their connections as a weighted, undirected graph in Java.
-            Supports graph persistence in a custom plaintext file format, BFS/DFS traversal, shortest weighted paths via Dijkstra's algorithm, mutual-friend-based friend suggestions, and community detection using connected components and label propagation.
-        </p>
-    </section>
+            <section class="java-http-server-section">
+                <h2>HTTP/1.1 Web Server</h2>
+                <a
+                    class="projectsPage-link"
+                    href="https://github.com/LukasAnell/java-http-server"
+                    >GitHub</a
+                >
+                <p>
+                    A multithreaded HTTP/1.1-compatible web server written in
+                    Java from raw sockets, with manually implemented HTTP
+                    request parsing and response construction. Supports
+                    GET/POST/PUT/DELETE, MIME-type-aware static file serving,
+                    and request routing that distinguishes 404 (no matching
+                    path) from 405 (method not allowed). Concurrent connections
+                    are handled via a thread pool. Still in active development,
+                    see the GitHub repo for current limitations.
+                </p>
+            </section>
 
-    <section class="java-http-server-section">
-        <h2>HTTP/1.1 Web Server</h2>
-        <a class="projectsPage-link" href="https://github.com/LukasAnell/java-http-server">GitHub</a>
-        <p>
-            A multithreaded HTTP/1.1-compatible web server written in Java from raw sockets, with manually implemented HTTP request parsing and response construction.
-            Supports GET/POST/PUT/DELETE, MIME-type-aware static file serving, and request routing that distinguishes 404 (no matching path) from 405 (method not allowed).
-            Concurrent connections are handled via a thread pool. Still in active development, see the GitHub repo for current limitations.
-        </p>
-    </section>
+            <section class="chicago-traffic-section">
+                <h2>chicago-traffic &amp; worst-commute-finder</h2>
+                <a
+                    class="projectsPage-link"
+                    href="https://github.com/LukasAnell/chicago-traffic"
+                    >chicago-traffic on GitHub</a
+                >
+                &nbsp;&middot;&nbsp;
+                <a
+                    class="projectsPage-link"
+                    href="https://github.com/LukasAnell/worst-commute-finder"
+                    >worst-commute-finder on GitHub</a
+                >
+                <p>
+                    <b>chicago-traffic</b> is a Python package that fetches live
+                    and historical traffic-speed data and crash records from the
+                    City of Chicago's public data portal (Socrata SODA API).
+                    It's purely a data-ingestion library. Typed data models,
+                    pagination handling, and automatic routing across the city's
+                    split 2018-2023 / 2024-present historical datasets with no
+                    analysis built in. <b>worst-commute-finder</b> builds on top
+                    of it, using that data to surface the worst arterial
+                    routes/segments in the city during commute times.
+                </p>
+            </section>
 
-    <section class="chicago-traffic-section">
-        <h2>chicago-traffic &amp; worst-commute-finder</h2>
-        <a class="projectsPage-link" href="https://github.com/LukasAnell/chicago-traffic">chicago-traffic on GitHub</a>
-        &nbsp;&middot;&nbsp;
-        <a class="projectsPage-link" href="https://github.com/LukasAnell/worst-commute-finder">worst-commute-finder on GitHub</a>
-        <p>
-            <b>chicago-traffic</b> is a Python package that fetches live and historical traffic-speed data and crash records from the City of Chicago's public data portal (Socrata SODA API).
-            It's purely a data-ingestion library.
-            Typed data models, pagination handling, and automatic routing across the city's split 2018-2023 / 2024-present historical datasets with no analysis built in.
-            <b>worst-commute-finder</b> builds on top of it, using that data to surface the worst arterial routes/segments in the city during commute times.
-        </p>
-    </section>
+            <section class="CameraDynamics-section">
+                <h2>CameraDynamics</h2>
+                <a
+                    class="projectsPage-link"
+                    href="https://github.com/LukasAnell/Camera-Dynamics"
+                    >GitHub</a
+                >
+                <p>
+                    An earlier project (high school engineering course) building
+                    a panoramic video stitcher from scratch in Python. Combines
+                    three camera feeds into a single wide-angle video using
+                    homography-based projective transformations, with a Tkinter
+                    GUI for configuring camera angle, field of view, and
+                    baseline distance. Built in a team of two, working directly
+                    with school sports directors to gather requirements.
+                </p>
+            </section>
 
-    <section class="CameraDynamics-section">
-        <h2>CameraDynamics</h2>
-        <a class="projectsPage-link" href="https://github.com/LukasAnell/Camera-Dynamics">GitHub</a>
-        <p>
-            An earlier project (high school engineering course) building a panoramic video stitcher from scratch in Python.
-            Combines three camera feeds into a single wide-angle video using homography-based projective transformations, with a Tkinter GUI for configuring camera angle, field of view, and baseline distance.
-            Built in a team of two, working directly with school sports directors to gather requirements.
-        </p>
-    </section>
+            <section class="AoC-section">
+                <h2>AoC</h2>
+                <a
+                    class="projectsPage-link"
+                    href="https://github.com/LukasAnell/AoC"
+                    >GitHub</a
+                >
+                <p>
+                    My solutions to the Advent of Code puzzles, organized by
+                    language and year. Python and Java solutions live in their
+                    own folders and share one set of puzzle inputs, which a
+                    small script downloads from adventofcode.com. A Makefile
+                    runs any day in either language, and adding a new language
+                    just means adding a new top-level folder.
+                </p>
+            </section>
 
-    <section class="AoC-section">
-        <h2>AoC</h2>
-        <a class="projectsPage-link" href="https://github.com/LukasAnell/AoC">GitHub</a>
-        <p>
-            My solutions to the Advent of Code puzzles, organized by language and year.
-            Python and Java solutions live in their own folders and share one set of puzzle inputs, which a small script downloads from adventofcode.com.
-            A Makefile runs any day in either language, and adding a new language just means adding a new top-level folder.
-        </p>
-    </section>
+            <section class="boilercrib-section">
+                <h2>BoilerCrib</h2>
+                <a
+                    class="projectsPage-link"
+                    href="https://github.com/Purdue-ACM-SIGAPP/boilercrib-scraper"
+                    >Scraper</a
+                >
+                &nbsp;&middot;&nbsp;
+                <a
+                    class="projectsPage-link"
+                    href="https://github.com/Purdue-ACM-SIGAPP/boilercrib-backend"
+                    >Backend</a
+                >
+                &nbsp;&middot;&nbsp;
+                <a
+                    class="projectsPage-link"
+                    href="https://github.com/Purdue-ACM-SIGAPP/boilercrib-frontend"
+                    >Frontend</a
+                >
+                <p>
+                    A housing map of Purdue where students can view, rate, and
+                    review dorms, built by Purdue's ACM SIGAPP. The app is a
+                    React Native (Expo) client backed by an ASP.NET Core API and
+                    MongoDB. I lead the scraper team, which is building a Python
+                    scraper that pulls information from official housing pages
+                    to keep the app's database up to date. I set up the
+                    project's environment and structure, wrote the
+                    name-normalization code that maps different spellings of
+                    residence hall names to one canonical list, and planned the
+                    team's work as issues covering a source audit, a shared base
+                    type for scraping sources, and CI.
+                </p>
+            </section>
 
-    <section class="boilercrib-section">
-        <h2>BoilerCrib</h2>
-        <a class="projectsPage-link" href="https://github.com/Purdue-ACM-SIGAPP/boilercrib-scraper">Scraper</a>
-        &nbsp;&middot;&nbsp;
-        <a class="projectsPage-link" href="https://github.com/Purdue-ACM-SIGAPP/boilercrib-backend">Backend</a>
-        &nbsp;&middot;&nbsp;
-        <a class="projectsPage-link" href="https://github.com/Purdue-ACM-SIGAPP/boilercrib-frontend">Frontend</a>
-        <p>
-            A housing map of Purdue where students can view, rate, and review dorms, built by Purdue's ACM SIGAPP.
-            The app is a React Native (Expo) client backed by an ASP.NET Core API and MongoDB.
-            I lead the scraper team, which is building a Python scraper that pulls information from official housing pages to keep the app's database up to date.
-            I set up the project's environment and structure, wrote the name-normalization code that maps different spellings of residence hall names to one canonical list, and planned the team's work as issues covering a source audit, a shared base type for scraping sources, and CI.
-        </p>
-    </section>
+            <section class="home-server-section">
+                <h2>Home Server Infrastructure</h2>
+                <p>
+                    A self-hosted Proxmox server that I designed and maintain,
+                    running 10 LXC containers: a reverse proxy, Vaultwarden,
+                    Grafana/Prometheus, Uptime Kuma, a file server, a dev
+                    environment, and Minecraft servers I host for friends.
+                    Public services are reachable through a Cloudflare Tunnel,
+                    and admin interfaces are only reachable over Tailscale.
+                    Backups from three machines (a cloud server, a laptop, and a
+                    desktop) land on the server nightly, and a nightly encrypted
+                    copy goes offsite to Backblaze B2 with a key that can't
+                    permanently delete files. I've test-restored both. Ansible
+                    handles fleet maintenance, and Grafana, Uptime Kuma, and
+                    disk-health checks send alerts and a weekly digest to
+                    Discord.
+                </p>
+            </section>
 
-    <footer class="site-footer">
-        <p>Built and maintained on <a href="https://github.com/LukasAnell/portfolio">GitHub</a>.</p>
-    </footer>
-</main>
-</body>
-
+            <footer class="site-footer">
+                <p>
+                    Built and maintained on
+                    <a href="https://github.com/LukasAnell/portfolio">GitHub</a
+                    >.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

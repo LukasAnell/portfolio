@@ -1,80 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="css/index.css" />
+        <title>About | Lukas Anell</title>
+        <meta
+            name="description"
+            content="About Lukas Anell: Data Science student at Purdue, builder of things from scratch."
+        />
+        <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    </head>
 
-<head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="stylesheet" href="css/index.css">
-    <title>About | Lukas Anell</title>
-    <meta name="description" content="About Lukas Anell: Data Science student at Purdue, builder of things from scratch.">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-</head>
+    <body>
+        <main class="aboutPage-content">
+            <nav class="navbar">
+                <ul class="right-navbar">
+                    <li><a class="navElement" href="index.html">Home</a></li>
+                    <li>
+                        <a class="navElement" href="projects.html">Projects</a>
+                    </li>
+                    <li>
+                        <a class="navElement active" href="about.html">About</a>
+                    </li>
+                    <li>
+                        <a class="navElement" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </nav>
 
-<body>
-<main class="aboutPage-content">
-    <nav class="navbar">
-        <ul class="right-navbar">
-            <li><a class="navElement" href="index.html">Home</a></li>
-            <li><a class="navElement" href="projects.html">Projects</a></li>
-            <li><a class="navElement active" href="about.html">About</a></li>
-            <li><a class="navElement" href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
+            <section class="about-section">
+                <h2>About Me</h2>
+                <p>
+                    I'm a Data Science student at Purdue University, but I'm
+                    also extremely interested in building software. I usually
+                    practice software development by taking something I use
+                    every day and rebuilding a piece of it myself to help me
+                    understand how it works. That's why I've worked on a
+                    relational database engine, a multithreaded HTTP server, and
+                    a browser extension that does OCR and translation. My
+                    projects often start because I needed to solve a problem in
+                    my life, or because I want to learn more about a topic I'm
+                    interested in.
+                </p>
+                <p>
+                    Outside of personal projects, I spent a year teaching kids
+                    ages 7-14 how to code at Let's Code, which taught me a lot
+                    about about explaining new topics to less experienced people
+                    and managing a classroom of 25.
+                </p>
+            </section>
 
-    <section class="about-section">
-        <h2>About Me</h2>
-        <p>
-            I'm a Data Science student at Purdue University, but I'm also extremely interested in building software.
-            I usually practice software development by taking something I use every day and rebuilding a piece of it myself to help me understand how it works.
-            That's why I've worked on a relational database engine, a multithreaded HTTP server, and a browser extension that does OCR and translation.
-            My projects often start because I needed to solve a problem in my life, or because I want to learn more about a topic I'm interested in.
-        </p>
-        <p>
-            Outside of personal projects, I spent a year teaching kids ages 7-14 how to code at Let's Code, which taught me a lot about about explaining new topics to less experienced people and managing a classroom of 25.
-        </p>
-    </section>
+            <section class="purdue-section">
+                <h2>At Purdue</h2>
+                <p>
+                    <b>The Data Mine</b> &mdash; Undergraduate Data Science
+                    Researcher, August 2026-present. Through Purdue's Young
+                    Institute, I work with Eli Lilly and Merck on an assistive
+                    system that helps inspectors detect defects in injectable
+                    drug vials. Meta smart glasses use the SDK to send images to
+                    a Python server, which runs a CNN to check the vial for
+                    defects. I built a PyTorch pipeline that uses GroundingDINO
+                    and YOLO-World to auto-label vial locations in inspection
+                    videos, and a custom-trained YOLO model learns from those
+                    labels. I also built the Flask API, with SQLite storage,
+                    API-key auth, and upload validation, that receives photos
+                    and videos for the model pipeline.
+                </p>
+                <p>
+                    <b>ACM SIGAPP</b> &mdash; Member, scraper team. We're
+                    building BoilerCrib, a housing map of Purdue where students
+                    can view, rate, and review dorms, and I lead the team
+                    working on the scraper, which will pull information from
+                    official housing pages to keep the app's database up to
+                    date. Code:
+                    <a
+                        href="https://github.com/Purdue-ACM-SIGAPP/boilercrib-scraper"
+                        >scraper</a
+                    >,
+                    <a
+                        href="https://github.com/Purdue-ACM-SIGAPP/boilercrib-backend"
+                        >backend</a
+                    >,
+                    <a
+                        href="https://github.com/Purdue-ACM-SIGAPP/boilercrib-frontend"
+                        >frontend</a
+                    >.
+                </p>
+                <p>
+                    <b>Relevant coursework:</b> CS 24200 (Introduction to Data
+                    Science), STAT 35500 (Statistics for Data Science).
+                </p>
+            </section>
 
-    <section class="purdue-section">
-        <h2>At Purdue</h2>
-        <p>
-            <b>The Data Mine</b> &mdash; Undergraduate Data Science Researcher, August 2026-present.
-            Through Purdue's Young Institute, I work with Eli Lilly and Merck on an assistive system that helps inspectors detect defects in injectable drug vials.
-            Meta smart glasses use the SDK to send images to a Python server, which runs a CNN to check the vial for defects.
-            I built a PyTorch pipeline that uses GroundingDINO and YOLO-World to auto-label vial locations in inspection videos, and a custom-trained YOLO model learns from those labels.
-            I also built the Flask API, with SQLite storage, API-key auth, and upload validation, that receives photos and videos for the model pipeline.
-        </p>
-        <p>
-            <b>ACM SIGAPP</b> &mdash; Member, scraper team.
-            We're building BoilerCrib, a housing map of Purdue where students can view, rate, and review dorms, and I lead the team working on the scraper, which will pull information from official housing pages to keep the app's database up to date.
-            Code: <a href="https://github.com/Purdue-ACM-SIGAPP/boilercrib-scraper">scraper</a>,
-            <a href="https://github.com/Purdue-ACM-SIGAPP/boilercrib-backend">backend</a>,
-            <a href="https://github.com/Purdue-ACM-SIGAPP/boilercrib-frontend">frontend</a>.
-        </p>
-        <p>
-            <b>Relevant coursework:</b> CS 24200 (Introduction to Data Science), STAT 35500 (Statistics for Data Science).
-        </p>
-    </section>
+            <section class="education-section">
+                <h2>Education</h2>
+                <p>
+                    <b>Purdue University</b> &mdash; BS in Data Science (CS),
+                    August 2025-May 2029, West Lafayette, IN
+                </p>
+                <p>
+                    <b>South Pasadena High School</b> &mdash; High School
+                    Diploma, August 2021-June 2025, South Pasadena, CA
+                </p>
+            </section>
 
-    <section class="education-section">
-        <h2>Education</h2>
-        <p>
-            <b>Purdue University</b> &mdash; BS in Data Science (CS), August 2025-May 2029, West Lafayette, IN
-        </p>
-        <p>
-            <b>South Pasadena High School</b> &mdash; High School Diploma, August 2021-June 2025, South Pasadena, CA
-        </p>
-    </section>
+            <section class="about-links-section">
+                <p>
+                    Check out my
+                    <a href="https://resume.lukasanell.org">resume</a>, and my
+                    <a href="projects.html">projects</a>.
+                </p>
+            </section>
 
-    <section class="about-links-section">
-        <p>
-            Check out my <a href="https://resume.lukasanell.org">resume</a>, and my <a href="projects.html">projects</a>.
-        </p>
-    </section>
-
-    <footer class="site-footer">
-        <p>Built and maintained on <a href="https://github.com/LukasAnell/portfolio">GitHub</a>.</p>
-    </footer>
-</main>
-</body>
-
+            <footer class="site-footer">
+                <p>
+                    Built and maintained on
+                    <a href="https://github.com/LukasAnell/portfolio">GitHub</a
+                    >.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>

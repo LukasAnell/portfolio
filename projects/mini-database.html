@@ -1,93 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="../css/index.css" />
+        <title>mini-database | Lukas Anell</title>
+        <meta
+            name="description"
+            content="Writeup of mini-database, a relational database engine built from scratch in Java."
+        />
+        <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    </head>
 
-<head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="stylesheet" href="../css/index.css">
-    <title>mini-database | Lukas Anell</title>
-    <meta name="description" content="Writeup of mini-database, a relational database engine built from scratch in Java.">
-    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-</head>
+    <body>
+        <main class="projectWriteup-content">
+            <nav class="navbar">
+                <ul class="right-navbar">
+                    <li><a class="navElement" href="../index.html">Home</a></li>
+                    <li>
+                        <a class="navElement active" href="../projects.html"
+                            >Projects</a
+                        >
+                    </li>
+                    <li>
+                        <a class="navElement" href="../about.html">About</a>
+                    </li>
+                    <li>
+                        <a class="navElement" href="../contact.html">Contact</a>
+                    </li>
+                </ul>
+            </nav>
 
-<body>
-<main class="projectWriteup-content">
-    <nav class="navbar">
-        <ul class="right-navbar">
-            <li><a class="navElement" href="../index.html">Home</a></li>
-            <li><a class="navElement active" href="../projects.html">Projects</a></li>
-            <li><a class="navElement" href="../about.html">About</a></li>
-            <li><a class="navElement" href="../contact.html">Contact</a></li>
-        </ul>
-    </nav>
+            <section class="writeup-header">
+                <h1>mini-database</h1>
+                <a
+                    class="projectsPage-link"
+                    href="https://github.com/LukasAnell/mini-database"
+                    >View on GitHub</a
+                >
+            </section>
 
-    <section class="writeup-header">
-        <h1>mini-database</h1>
-        <a class="projectsPage-link" href="https://github.com/LukasAnell/mini-database">View on GitHub</a>
-    </section>
+            <section class="writeup-overview">
+                <h2>Overview</h2>
+                <p>
+                    mini-database is a relational database engine I built from
+                    scratch in Java. It supports typed columns, CSV-based
+                    persistence, a SQL-like query language, two different
+                    indexing strategies, and a transaction system with
+                    commit/rollback.
+                </p>
+            </section>
 
-    <section class="writeup-overview">
-        <h2>Overview</h2>
-        <p>
-            mini-database is a relational database engine I built from scratch in Java.
-            It supports typed columns, CSV-based persistence, a SQL-like query language, two different indexing strategies, and a transaction system with commit/rollback.
-        </p>
-    </section>
+            <section class="writeup-features">
+                <h2>Features</h2>
+                <ul>
+                    <li>
+                        Typed columns: <code>INTEGER</code>,
+                        <code>DOUBLE</code>, <code>STRING</code>,
+                        <code>BOOLEAN</code>, with type enforcement on insert
+                    </li>
+                    <li>
+                        SQL-like queries: <code>SELECT</code>,
+                        <code>INSERT</code>, <code>DELETE</code>,
+                        <code>UPDATE</code>, with <code>WHERE</code> clauses
+                        supporting <code>AND</code>/<code>OR</code>/<code
+                            >NOT</code
+                        >
+                    </li>
+                    <li>
+                        Two index types: a HashMap-based index for O(1) equality
+                        lookups, and a TreeMap-based index for sorted,
+                        range-based queries
+                    </li>
+                    <li>
+                        Snapshot-based transactions supporting commit and
+                        rollback
+                    </li>
+                    <li>
+                        An interactive REPL for querying a table directly from
+                        the command line
+                    </li>
+                </ul>
+            </section>
 
-    <section class="writeup-features">
-        <h2>Features</h2>
-        <ul>
-            <li>
-                Typed columns: <code>INTEGER</code>, <code>DOUBLE</code>, <code>STRING</code>, <code>BOOLEAN</code>, with type enforcement on insert
-            </li>
-            <li>
-                SQL-like queries: <code>SELECT</code>, <code>INSERT</code>, <code>DELETE</code>, <code>UPDATE</code>, with <code>WHERE</code> clauses supporting <code>AND</code>/<code>OR</code>/<code>NOT</code>
-            </li>
-            <li>
-                Two index types: a HashMap-based index for O(1) equality lookups, and a TreeMap-based index for sorted, range-based queries
-            </li>
-            <li>
-                Snapshot-based transactions supporting commit and rollback
-            </li>
-            <li>
-                An interactive REPL for querying a table directly from the command line
-            </li>
-        </ul>
-    </section>
+            <section class="writeup-decisions">
+                <h2>A Few Design Decisions</h2>
+                <p>
+                    <b>Word-boundary-safe keyword parsing.</b>
+                    The query parser originally detected keywords like
+                    <code>WHERE</code> and <code>FROM</code> with plain string
+                    search, which would break if a table or column name
+                    contained the keyword as a substring (a table named
+                    <code>nowhere</code> would get misread as having a
+                    <code>WHERE</code> clause). I fixed this with a small
+                    regex-based helper that only matches keywords as whole
+                    words.
+                </p>
+                <p>
+                    <b>Snapshot-based undo log for transactions.</b>
+                    I initially tried storing inverse queries to support
+                    rollback, but the logic got complicated fast. The current
+                    approach just captures a snapshot of the table's row list
+                    before each change and replays those snapshots in reverse
+                    order on rollback. I plan to change snapshots to a more
+                    efficient method in the future, as the current way is very
+                    memory intensive.
+                </p>
+                <p>
+                    <b>Two index types for two access patterns.</b>
+                    A HashMap-based index handles exact-match lookups in O(1)
+                    average time, and a TreeMap-based index keeps entries
+                    sorted, which allows for range queries via
+                    <code>subMap</code>. Both are built eagerly at construction
+                    time.
+                </p>
+            </section>
 
-    <section class="writeup-decisions">
-        <h2>A Few Design Decisions</h2>
-        <p>
-            <b>Word-boundary-safe keyword parsing.</b>
-            The query parser originally detected keywords like <code>WHERE</code> and <code>FROM</code> with plain string search, which would break if a table or column name contained the keyword as a substring (a table named <code>nowhere</code> would get misread as having a <code>WHERE</code> clause).
-            I fixed this with a small regex-based helper that only matches keywords as whole words.
-        </p>
-        <p>
-            <b>Snapshot-based undo log for transactions.</b>
-            I initially tried storing inverse queries to support rollback, but the logic got complicated fast.
-            The current approach just captures a snapshot of the table's row list before each change and replays those snapshots in reverse order on rollback.
-            I plan to change snapshots to a more efficient method in the future, as the current way is very memory intensive.
-        </p>
-        <p>
-            <b>Two index types for two access patterns.</b>
-            A HashMap-based index handles exact-match lookups in O(1) average time, and a TreeMap-based index keeps entries sorted, which allows for range queries via <code>subMap</code>.
-            Both are built eagerly at construction time.
-        </p>
-    </section>
+            <section class="writeup-status">
+                <h2>Current Status</h2>
+                <p>
+                    Actively in development. Current limitations include no
+                    support for mixing <code>AND</code>/<code>OR</code> in the
+                    same <code>WHERE</code> clause, no
+                    <code>NULL</code> support, and indexes that aren't yet
+                    persisted to disk. See the
+                    <a href="https://github.com/LukasAnell/mini-database"
+                        >GitHub repo</a
+                    >
+                    for the full list of limitations and for plans for future
+                    updates.
+                </p>
+            </section>
 
-    <section class="writeup-status">
-        <h2>Current Status</h2>
-        <p>
-            Actively in development.
-            Current limitations include no support for mixing <code>AND</code>/<code>OR</code> in the same <code>WHERE</code> clause, no <code>NULL</code> support, and indexes that aren't yet persisted to disk.
-            See the <a href="https://github.com/LukasAnell/mini-database">GitHub repo</a> for the full list of limitations and for plans for future updates.
-        </p>
-    </section>
-
-    <footer class="site-footer">
-        <p>Built and maintained on <a href="https://github.com/LukasAnell/portfolio">GitHub</a>.</p>
-    </footer>
-</main>
-</body>
-
+            <footer class="site-footer">
+                <p>
+                    Built and maintained on
+                    <a href="https://github.com/LukasAnell/portfolio">GitHub</a
+                    >.
+                </p>
+            </footer>
+        </main>
+    </body>
 </html>
