@@ -8,17 +8,18 @@ This is a repository for my personal portfolio website.
 
 This is the personal portfolio site of Lukas Anell, a Data Science student at Purdue University. The site showcases:
 
-- **Home**: Introduction and overview of skills and featured projects
-- **Projects**: Detailed information about various projects, including mini-database, SnapTranslate, social-network, and a from-scratch HTTP server, among others
-- **About**: A bit more about me and my education
+- **Home**: Introduction, featured projects, and skills
+- **Projects**: All of my projects, with links to GitHub and writeups
+- **About**: Background, what I do at Purdue, and education
 - **Contact**: Ways to get in touch
 
 ## Technologies
 
-- HTML/CSS
-- Static site hosted via GitHub Pages
+- Plain HTML and CSS
+- Hosted on GitHub Pages
 
 ## License
+
 The source code of this website is licensed under the MIT License.
 
 All personal content, including resume text, project descriptions, and images,
