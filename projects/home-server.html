@@ -114,7 +114,7 @@
                     I didn't want my home IP exposed or to depend on my ISP not
                     blocking ports, so the web services go through a Cloudflare
                     Tunnel instead. Admin pages (the proxy, the dashboard, the
-                    dev container) aren only reachable over Tailscale.
+                    dev container) are only reachable over Tailscale.
                 </p>
                 <p>
                     <b>Backups that can't be deleted from the server.</b>
@@ -137,7 +137,7 @@
                     because Docker just creates a new volume when you mount a
                     volume that doesn't exist. Now, I have the script start by
                     checking that the volume exists, and give a warning if an
-                    archvie is too small.
+                    archive is too small.
                 </p>
             </section>
 
@@ -145,7 +145,7 @@
                 <h2>Current Status</h2>
                 <p>
                     Actively maintained. The biggest weak spot as of now is that
-                    all of my bulk storage is on single 4TB hard drive. I plan
+                    all of my bulk storage is on a single 4TB hard drive. I plan
                     to run RAID 1 or RAID 10, but I haven't bought the other
                     drives because of current prices. The existing drive's SMART
                     checks show a few pending sectors, so I keep an eye on it
