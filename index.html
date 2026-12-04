@@ -13,7 +13,8 @@
     </head>
 
     <body>
-        <main class="homePage-content">
+        <a class="skip-link" href="#main">Skip to content</a>
+        <header class="site-header">
             <nav class="navbar">
                 <ul class="right-navbar">
                     <li>
@@ -28,12 +29,14 @@
                     </li>
                 </ul>
             </nav>
+        </header>
 
+        <main id="main" class="homePage-content">
             <section class="title-section">
                 <h1 class="name-title">Lukas Anell</h1>
-                <h2 class="occupation-subtitle">
+                <p class="occupation-subtitle">
                     Data Science Student @ Purdue University
-                </h2>
+                </p>
                 <p class="introduction">
                     I like figuring out how things work by building them myself.
                     Some of my most recent projects have involved me writing a
@@ -47,7 +50,7 @@
             </section>
 
             <section class="projects-section">
-                <h3 class="project-title">My Projects</h3>
+                <h2 class="project-title">My Projects</h2>
                 <ul class="projects-list">
                     <li>
                         <b>mini-database:</b>
@@ -92,7 +95,7 @@
             </section>
 
             <section class="skills-section">
-                <h3 class="skills-title">My Skills</h3>
+                <h2 class="skills-title">My Skills</h2>
                 <ul class="skills-list">
                     <li>
                         <b>Languages:</b> Java, Python, Kotlin, C++, HTML/CSS,
@@ -119,7 +122,7 @@
             </section>
 
             <section class="contact-section">
-                <h3 class="contact-title">Contact</h3>
+                <h2 class="contact-title">Contact</h2>
                 <a
                     class="linkedin-button"
                     href="https://www.linkedin.com/in/lukas-anell"
@@ -135,14 +138,13 @@
                     >Resume</a
                 >
             </section>
-
-            <footer class="site-footer">
-                <p>
-                    Built and maintained on
-                    <a href="https://github.com/LukasAnell/portfolio">GitHub</a
-                    >.
-                </p>
-            </footer>
         </main>
+
+        <footer class="site-footer">
+            <p>
+                Built and maintained on
+                <a href="https://github.com/LukasAnell/portfolio">GitHub</a>.
+            </p>
+        </footer>
     </body>
 </html>
