@@ -58,15 +58,15 @@
                     >Full writeup</a
                 >
                 <p>
-                    A relational database engine built from scratch in Java.
-                    Supports typed columns (INTEGER/DOUBLE/STRING/BOOLEAN),
-                    CSV-based persistence, and a SQL-like query language
-                    (SELECT, INSERT, DELETE, UPDATE) with WHERE clauses
-                    supporting AND/OR/NOT. Implements two index types, a
-                    HashMap-based index for O(1) equality lookups and a
-                    TreeMap-based index for sorted, range-based queries. Also
-                    includes a snapshot-based transaction system supporting
-                    commit and rollback. Actively in development.
+                    A relational database engine I wrote from scratch in Java to
+                    learn how databases work underneath. It parses a SQL-like
+                    language (SELECT, INSERT, UPDATE, DELETE, with AND/OR/NOT
+                    filters), saves tables to CSV, enforces column types, and
+                    supports transactions that roll back by restoring snapshots.
+                    It also includes hash and tree indexes for exact and range
+                    lookups, which aren't wired into queries yet. There are 102
+                    JUnit tests covering the whole codebase, and the Javadocs
+                    are published online. Still a work in progress.
                 </p>
             </section>
 

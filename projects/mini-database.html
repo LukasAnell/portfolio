@@ -87,9 +87,10 @@
                         >
                     </li>
                     <li>
-                        Two index types: a HashMap-based index for O(1) equality
-                        lookups, and a TreeMap-based index for sorted,
-                        range-based queries
+                        Two standalone index types: a HashMap-based index for
+                        O(1) equality lookups, and a TreeMap-based index for
+                        sorted, range-based queries (not yet used by the query
+                        parser)
                     </li>
                     <li>
                         Snapshot-based transactions supporting commit and
@@ -138,9 +139,12 @@
             <section class="writeup-status">
                 <h2>Current Status</h2>
                 <p>
-                    Actively in development. Current limitations include no
-                    support for mixing <code>AND</code>/<code>OR</code> in the
-                    same <code>WHERE</code> clause, no
+                    Work in progress. Queries always scan the full table, so
+                    wiring in the indexes is my next goal. Current limitations
+                    include no support for mixing <code>AND</code>/<code
+                        >OR</code
+                    >
+                    in the same <code>WHERE</code> clause, no
                     <code>NULL</code> support, and indexes that aren't yet
                     persisted to disk. See the
                     <a href="https://github.com/LukasAnell/mini-database"
