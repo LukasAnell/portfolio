@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="../css/index.css" />
+        <title>Home Server | Lukas Anell</title>
+        <meta
+            name="description"
+            content="Writeup of the self-hosted Proxmox home server I run, including its backups, monitoring, and the problems I ran into."
+        />
+        <link
+            rel="canonical"
+            href="https://lukasanell.org/projects/home-server.html"
+        />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Lukas Anell" />
+        <meta property="og:title" content="Home Server | Lukas Anell" />
+        <meta
+            property="og:description"
+            content="Writeup of the self-hosted Proxmox home server I run, including its backups, monitoring, and the problems I ran into."
+        />
+        <meta
+            property="og:url"
+            content="https://lukasanell.org/projects/home-server.html"
+        />
+        <meta name="twitter:card" content="summary" />
+        <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    </head>
+
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <header class="site-header">
+            <nav class="navbar">
+                <ul class="right-navbar">
+                    <li><a class="navElement" href="../index.html">Home</a></li>
+                    <li>
+                        <a class="navElement active" href="../projects.html"
+                            >Projects</a
+                        >
+                    </li>
+                    <li>
+                        <a class="navElement" href="../about.html">About</a>
+                    </li>
+                    <li>
+                        <a class="navElement" href="../contact.html">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main" class="projectWriteup-content">
+            <section class="writeup-header">
+                <h1>Home Server</h1>
+            </section>
+
+            <section class="writeup-overview">
+                <h2>Overview</h2>
+                <p>
+                    This is the server I run at home for myself and a few
+                    friends. It's a headless Proxmox host (a Ryzen 5 3600 with
+                    16GB of RAM) running ten LXC containers, and I also run a
+                    small Oracle Cloud server next to it. It started as a place
+                    to host things and turned into me running a reverse proxy, a
+                    password manager, a file server, Minecraft servers,
+                    monitoring, and backups for all of my own machines. I also
+                    try to document everything for myself, so I can see what I
+                    changed and why.
+                </p>
+            </section>
+
+            <section class="writeup-features">
+                <h2>What It Runs</h2>
+                <ul>
+                    <li>
+                        Nginx Proxy Manager behind a Cloudflare Tunnel for the
+                        public web services, with admin interfaces only
+                        reachable over Tailscale
+                    </li>
+                    <li>
+                        Vaultwarden, a Samba file server, a dev container I
+                        connect to from my editor, and a dashboard for it all
+                    </li>
+                    <li>
+                        Five Minecraft servers managed through MCSManager and
+                        MCDReforged, plus a few small Python tools I wrote for
+                        copying regions between worlds
+                    </li>
+                    <li>
+                        Grafana and Prometheus for metrics, Uptime Kuma for
+                        uptime checks, and <code>smartd</code> for drive health
+                    </li>
+                    <li>
+                        Nightly Proxmox backups, <code>restic</code> backups
+                        from my laptop and desktop, and an encrypted offsite
+                        copy to Backblaze B2
+                    </li>
+                    <li>
+                        Ansible for fleet maintenance, and unattended security
+                        updates in every container
+                    </li>
+                    <li>
+                        The Oracle Cloud server runs JupyterHub, Actual Budget,
+                        and AdGuard Home in Docker, and backs up to the home
+                        server over Tailscale
+                    </li>
+                </ul>
+            </section>
+
+            <section class="writeup-decisions">
+                <h2>A Few Problems and Decisions</h2>
+                <p>
+                    <b>Cloudflare Tunnels instead of port forwarding.</b>
+                    I didn't want my home IP exposed or to depend on my ISP not
+                    blocking ports, so the web services go through a Cloudflare
+                    Tunnel instead. Admin pages (the proxy, the dashboard, the
+                    dev container) aren only reachable over Tailscale.
+                </p>
+                <p>
+                    <b>Backups that can't be deleted from the server.</b>
+                    My first offsite setup used a Backblaze key that could
+                    delete files, which meant that anyone with root on the
+                    server could wipe both the local and offsite copies. I use
+                    <code>restic</code> for backups, which doesn't support
+                    Object Lock on B2, so I swapped to a key that can only add
+                    and hide files, and set the bucket to keep old versions for
+                    30 days.
+                </p>
+                <p>
+                    <b>Broken backups.</b>
+                    Volume backups for my Oracle server's Docker were running
+                    every night for about two months and always reported
+                    success. However, I noticed one day that the archives were
+                    only 87 bytes. The backup script used the volume name from
+                    the compose file, but Docker Compose prefixes volume names
+                    with the project name. In addition, I didn't get any errors
+                    because Docker just creates a new volume when you mount a
+                    volume that doesn't exist. Now, I have the script start by
+                    checking that the volume exists, and give a warning if an
+                    archvie is too small.
+                </p>
+            </section>
+
+            <section class="writeup-status">
+                <h2>Current Status</h2>
+                <p>
+                    Actively maintained. The biggest weak spot as of now is that
+                    all of my bulk storage is on single 4TB hard drive. I plan
+                    to run RAID 1 or RAID 10, but I haven't bought the other
+                    drives because of current prices. The existing drive's SMART
+                    checks show a few pending sectors, so I keep an eye on it
+                    and also make sure its important contents are in the offsite
+                    backup. The server is also on WiFi only, and the 16GB of RAM
+                    doesn't always feel like enough when I put strain on it.
+                </p>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>
+                Built and maintained on
+                <a href="https://github.com/LukasAnell/portfolio">GitHub</a>.
+            </p>
+        </footer>
+    </body>
+</html>
