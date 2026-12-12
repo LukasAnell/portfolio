@@ -11,11 +11,13 @@ This is the personal portfolio site of Lukas Anell, a Data Science student at Pu
 - **Home**: Introduction, featured projects, and skills
 - **Projects**: All of my projects, with links to GitHub and writeups
 - **About**: Background, what I do at Purdue, and education
+- **Resume**: My resume as a PDF, built from `resume/resume.tex` on every deploy
 - **Contact**: Ways to get in touch
 
 ## Technologies
 
 - Plain HTML and CSS
+- LaTeX (resume only), built in GitHub Actions
 - Hosted on GitHub Pages
 
 ## License

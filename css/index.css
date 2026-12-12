@@ -207,6 +207,24 @@ code {
     color: #66b2ff;
 }
 
+.pdf-viewer {
+    width: 100%;
+    height: 75vh;
+    min-height: 480px;
+    border: 1px solid #333;
+    border-radius: 4px;
+}
+
+.pdf-viewer object {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.pdf-viewer p {
+    padding: 1rem;
+}
+
 @media (max-width: 600px) {
     body {
         padding: 0 1rem 1rem;
