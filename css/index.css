@@ -207,9 +207,22 @@ code {
     color: #66b2ff;
 }
 
+/* Resume page: the card breaks out of the 700px text column so the PDF is
+   readable. The deploy guarantees the resume is exactly one US-letter page,
+   so the viewer is sized to show that whole page (no scrolling inside it). */
+.projectsPage-content .resume-section {
+    --resume-card-w: min(960px, calc(100vw - 2rem));
+    --resume-card-pad: 1.5rem;
+    box-sizing: border-box;
+    width: var(--resume-card-w);
+    margin-left: calc(50% - var(--resume-card-w) / 2);
+    padding: 1.25rem var(--resume-card-pad);
+}
+
 .pdf-viewer {
     width: 100%;
-    height: 75vh;
+    /* page width x 11/8.5, plus room for the PDF viewer's toolbar */
+    height: calc((var(--resume-card-w) - 2 * var(--resume-card-pad)) * 1.2941 + 4rem);
     min-height: 480px;
     border: 1px solid #333;
     border-radius: 4px;
@@ -240,6 +253,11 @@ code {
     }
 
     .projectsPage-content section {
+        padding: 1rem;
+    }
+
+    .projectsPage-content .resume-section {
+        --resume-card-pad: 1rem;
         padding: 1rem;
     }
 }
