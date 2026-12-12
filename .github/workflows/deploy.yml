@@ -1,34 +1,59 @@
 name: Deploy Portfolio
 
 on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
+    push:
+        branches: [main]
+    workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+    contents: read
+    pages: write
+    id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+    group: "pages"
+    cancel-in-progress: false
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+    deploy:
+        runs-on: ubuntu-latest
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
+            - name: Build resume PDF
+              uses: xu-cheng/latex-action@v3
+              with:
+                  root_file: resume.tex
+                  working_directory: resume
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+            - name: Check the resume is exactly one page
+              run: |
+                  if ! grep -q -E 'Output written on resume\.pdf \(1 page,' resume/resume.log; then
+                    echo "::error::resume.pdf is not exactly 1 page (or resume/resume.log is missing)"
+                    grep 'Output written on' resume/resume.log || echo "No page count found in resume/resume.log"
+                    exit 1
+                  fi
+
+            - name: Assemble site
+              run: |
+                  mkdir _site
+                  tar -cf - \
+                    --exclude='./.git' --exclude='./.github' --exclude='./_site' \
+                    --exclude='./resume/*.tex' --exclude='./resume/*.aux' \
+                    --exclude='./resume/*.log' --exclude='./resume/*.out' \
+                    --exclude='./resume/*.pdf' \
+                    . | tar -xf - -C _site
+                  cp resume/resume.pdf _site/resume/Lukas_Anell_Resume.pdf
+
+            - name: Upload artifact
+              uses: actions/upload-pages-artifact@v3
+              with:
+                  path: _site
+
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v4

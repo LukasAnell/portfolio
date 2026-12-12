@@ -4,3 +4,10 @@ out
 gen
 .DS_Store
 *.swp
+
+# LaTeX build output (resume/)
+resume/*.aux
+resume/*.log
+resume/*.out
+resume/*.pdf
+_site
